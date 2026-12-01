@@ -1,0 +1,226 @@
+:root {
+    color-scheme: dark;
+
+    --bg: #0f1115;
+    --surface: #181b22;
+
+    --borde: #5a2424;
+    --texto: #f7e6e6;
+    --texto-suave: #d6a4a4;
+    --primario: #dc2626;
+    --primario-oscuro: #991b1b;
+    --primario-profundo: #7f1d1d;
+    --peligro: #f87171;
+    --visor: #0f0909;
+    --on-primario: #ffffff;
+
+    --ok-bg: #123524;
+    --ok-text: #86efac;
+    --warn-bg: #3b2a0c;
+    --warn-text: #fcd34d;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+}
+
+.app-header {
+    background: var(--surface);
+    color: var(--texto);
+    border-bottom: 2px solid var(--primario);
+    padding: calc(1.25rem + var(--safe-top)) calc(1rem + var(--safe-right)) 1.25rem calc(1rem + var(--safe-left));
+}
+
+.app-header h1 {
+    margin: 0 auto;
+    max-width: 440px;
+    font-size: 1.5rem;
+}
+
+main {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 1rem calc(1rem + var(--safe-right)) calc(1rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: var(--peligro);
+}
+
+/* Botones */
+.btn {
+    background: var(--primario);
+    color: var(--on-primario);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--primario-oscuro);
+}
+
+.btn:active {
+    background: var(--primario-profundo);
+}
+
+.btn--secundario {
+    background: var(--surface);
+    color: var(--texto);
+    border-color: var(--primario-profundo);
+}
+
+.btn--secundario:hover {
+    background: var(--primario-profundo);
+}
+
+.btn--secundario:active {
+    background: var(--borde);
+}
+
+.btn:disabled,
+.btn:disabled:hover,
+.btn:disabled:active {
+    background: var(--bg);
+    color: var(--texto-suave);
+    border: 1px dashed var(--borde);
+    cursor: not-allowed;
+}
+
+.btn:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--peligro);
+    outline-offset: 2px;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Formularios */
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 0.6rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea:disabled,
+select:disabled {
+    background: var(--bg);
+    color: var(--texto-suave);
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+/* Avisos */
+.aviso {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.aviso p {
+    margin: 0 0 0.75rem;
+}
+
+.aviso--info {
+    background: var(--visor);
+    border: 1px solid var(--borde);
+    color: var(--texto-suave);
+}
+
+.aviso--error {
+    background: var(--visor);
+    border: 1px solid var(--peligro);
+    color: var(--peligro);
+}
+
+/* Resultado e indicador de calidad de señal */
+.resultado {
+    margin-top: 1rem;
+}
+
+.resultado dl {
+    margin: 0.75rem 0 0;
+}
+
+.resultado dt {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    margin-top: 0.5rem;
+}
+
+.resultado dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.etiqueta {
+    display: inline-block;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.etiqueta--alta {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+}
+
+.etiqueta--aproximada {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+/* Plan B */
+.plan-b {
+    margin-top: 1rem;
+}
