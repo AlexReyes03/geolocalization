@@ -1,41 +1,34 @@
-/**
- * Módulo reutilizable de geolocalización. Envuelve la API de navigator.geolocation,
- * que funciona con callbacks, en Promesas para que cualquier parte de la app
- * pueda pedir la ubicación con .then() y .catch().
- */
+// Módulo reutilizable de geolocalización con interfaz basada en Promesas.
 
-/**
- * Convierte el error técnico que devuelve el navegador en un mensaje claro
- * para el usuario, según si negó el permiso, no hubo señal o se agotó el tiempo.
- */
-function traducirErrorGeolocalizacion(error) {
-    switch (error.code) {
-        case 1:
-            return 'Permiso de ubicación denegado. Puedes ingresar tu zona manualmente.';
-        case 2:
-            return 'No fue posible determinar tu ubicación (señal GPS o Wi-Fi no disponible).';
-        case 3:
-            return 'Se agotó el tiempo de espera intentando obtener las coordenadas.';
-        default:
-            return 'Ocurrió un error inesperado al consultar la ubicación.';
+const OPCIONES_GEO_POR_DEFECTO = Object.freeze({
+    enableHighAccuracy: true,
+    timeout: 8000,
+    maximumAge: 30000
+});
+
+const MENSAJES_ERROR_GEO = Object.freeze({
+    1: 'Permiso de ubicación denegado. Puedes seleccionar tu zona manualmente.',
+    2: 'No fue posible determinar tu ubicación (señal GPS o Wi-Fi no disponible).',
+    3: 'Se agotó el tiempo de espera intentando obtener las coordenadas.'
+});
+
+function obtenerMensajeErrorGeo(error) {
+    if (error && Object.prototype.hasOwnProperty.call(MENSAJES_ERROR_GEO, error.code)) {
+        return MENSAJES_ERROR_GEO[error.code];
     }
+    return 'Ocurrió un error inesperado al consultar la ubicación.';
 }
 
 /**
- * Pide la posición actual una sola vez y la devuelve como Promesa.
- * 1. Usa alta precisión por defecto, pero permite cambiar las opciones al llamarla.
- * 2. Si el navegador no soporta geolocalización, rechaza de inmediato.
- * 3. Si todo va bien, entrega latitud, longitud, precisión y hora; si falla, el error traducido.
+ * Obtiene una lectura única de la posición actual del dispositivo.
+ * @param {PositionOptions} [opcionesPersonalizadas]
+ * @returns {Promise<{latitud: number, longitud: number, precisionMetros: number, timestamp: number}>}
  */
 function obtenerUbicacionActual(opcionesPersonalizadas) {
-    const opciones = Object.assign(
-        {
-            enableHighAccuracy: true,
-            timeout: 8000,
-            maximumAge: 30000
-        },
-        opcionesPersonalizadas
-    );
+    const extras = opcionesPersonalizadas && typeof opcionesPersonalizadas === 'object'
+        ? opcionesPersonalizadas
+        : {};
+    const opciones = { ...OPCIONES_GEO_POR_DEFECTO, ...extras };
 
     return new Promise((resolve, reject) => {
         if (!('geolocation' in navigator)) {
@@ -49,11 +42,11 @@ function obtenerUbicacionActual(opcionesPersonalizadas) {
                     latitud: posicion.coords.latitude,
                     longitud: posicion.coords.longitude,
                     precisionMetros: Math.round(posicion.coords.accuracy),
-                    timestamp: posicion.timestamp
+                    timestamp: posicion.timestamp || Date.now()
                 });
             },
             (error) => {
-                reject(new Error(traducirErrorGeolocalizacion(error)));
+                reject(new Error(obtenerMensajeErrorGeo(error)));
             },
             opciones
         );
@@ -61,12 +54,12 @@ function obtenerUbicacionActual(opcionesPersonalizadas) {
 }
 
 /**
- * Averigua si el usuario ya permitió o bloqueó la ubicación antes de pedirla.
- * Si el navegador no permite consultarlo, asume que aún no ha decidido,
- * para que la app siga funcionando.
+ * Consulta el estado actual del permiso de geolocalización.
+ * Si el navegador no expone Permissions API, devuelve 'prompt' para no bloquear el flujo.
+ * @returns {Promise<'granted' | 'denied' | 'prompt'>}
  */
 function consultarEstadoPermisoGeo() {
-    if (!('permissions' in navigator)) {
+    if (!navigator.permissions || typeof navigator.permissions.query !== 'function') {
         return Promise.resolve('prompt');
     }
 
