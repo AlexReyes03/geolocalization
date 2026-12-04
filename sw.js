@@ -1,13 +1,8 @@
-/**
- * Service Worker: guarda los archivos básicos de la app (incluido geo-helper.js)
- * para que cargue sin conexión, y los sirve desde la caché antes que desde la red.
- */
+// Identificador de versión para invalidar cachés obsoletos durante la fase activate.
+const VERSION_CACHE = 'geo-reporte-v7';
 
-/** Nombre de la versión de caché; cambiarlo obliga a los usuarios a descargar los archivos nuevos. */
-const CACHE_NAME = 'pwa-geo-modular-v6';
-
-/** Archivos que se guardan en caché al instalar la app. */
-const APP_SHELL = [
+// Activos críticos del App Shell precacheados durante la instalación del worker.
+const RECURSOS_ESTATICOS = [
     './',
     './index.html',
     './styles.css',
@@ -18,35 +13,38 @@ const APP_SHELL = [
     './icon-512.png'
 ];
 
-/** Al instalarse, guarda los archivos en caché y se activa sin esperar a que se cierren las pestañas. */
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(APP_SHELL))
+        caches.open(VERSION_CACHE)
+            .then((cache) => cache.addAll(RECURSOS_ESTATICOS))
+            // Fuerza el paso a estado active sin esperar al cierre de clientes previos.
             .then(() => self.skipWaiting())
     );
 });
 
-/** Al activarse, borra las cachés de versiones anteriores y toma el control de las pestañas abiertas. */
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((nombres) => Promise.all(
-                nombres
-                    .filter((nombre) => nombre !== CACHE_NAME)
-                    .map((nombre) => caches.delete(nombre))
+            .then((claves) => Promise.all(
+                claves
+                    .filter((clave) => clave !== VERSION_CACHE)
+                    .map((clave) => caches.delete(clave))
             ))
+            // Toma control inmediato de las pestañas abiertas bajo el scope del worker.
             .then(() => self.clients.claim())
     );
 });
 
-/** Responde a cada petición con la copia guardada en caché y, si no la hay, la pide a la red. */
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
 
+    // Solo se interceptan peticiones del mismo origen para no alterar tráfico externo.
+    const urlPeticion = new URL(event.request.url);
+    if (urlPeticion.origin !== self.location.origin) return;
+
+    // Estrategia cache-first con respaldo a red si el recurso no existe en Cache Storage.
     event.respondWith(
-        caches.match(event.request).then((respuestaCache) => {
-            return respuestaCache || fetch(event.request);
-        })
+        caches.match(event.request)
+            .then((respuestaCache) => respuestaCache || fetch(event.request))
     );
 });
