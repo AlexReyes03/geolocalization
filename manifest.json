@@ -1,6 +1,6 @@
 {
-    "name": "PWA Geolocalización Modular",
-    "short_name": "GeoPWA",
+    "name": "PWA Geolocalización",
+    "short_name": "GeoLocalization",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
