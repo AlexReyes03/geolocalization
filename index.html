@@ -17,55 +17,55 @@
 
     <main>
         <!-- Tarjeta principal de ubicación -->
-        <section class="card" aria-labelledby="titulo-ubicacion">
-            <h2 id="titulo-ubicacion">Ubicación</h2>
+        <section class="card" aria-labelledby="heading-ubicacion">
+            <h2 id="heading-ubicacion">Ubicación</h2>
 
-            <button id="btn-adjuntar-ubicacion" type="button" class="btn">Adjuntar mi ubicación</button>
+            <button id="btn-solicitar-geo" type="button" class="btn">Adjuntar mi ubicación</button>
 
             <!-- Pre-permiso: explicación contextual (estado 'prompt') -->
-            <div id="tarjeta-prepermiso" class="aviso aviso--info" hidden>
+            <div id="panel-prepermiso" class="aviso aviso--info" hidden>
                 <p>
                     Necesitamos tu ubicación aproximada para adjuntar las coordenadas al
                     reporte técnico y calcular la sucursal más cercana. Solo se usa en este
                     momento y puedes cambiar de opinión cuando quieras.
                 </p>
                 <div class="acciones">
-                    <button id="btn-confirmar-ubicacion" type="button" class="btn">Compartir mi ubicación</button>
-                    <button id="btn-cancelar-ubicacion" type="button" class="btn btn--secundario">Ahora no</button>
+                    <button id="btn-confirmar-geo" type="button" class="btn">Compartir mi ubicación</button>
+                    <button id="btn-omitir-geo" type="button" class="btn btn--secundario">Ahora no</button>
                 </div>
             </div>
 
             <!-- Estado de carga -->
-            <p id="estado-carga" class="aviso aviso--info" role="status" hidden></p>
+            <p id="aviso-cargando" class="aviso aviso--info" role="status" hidden></p>
 
             <!-- Mensaje de error -->
-            <p id="mensaje-error" class="aviso aviso--error" role="alert" hidden></p>
+            <p id="aviso-error" class="aviso aviso--error" role="alert" hidden></p>
 
             <!-- Resultado de la lectura + indicador de calidad de señal -->
-            <div id="resultado-ubicacion" class="resultado" hidden>
-                <p id="etiqueta-precision" class="etiqueta"></p>
+            <div id="panel-resultado" class="resultado" hidden>
+                <p id="badge-precision" class="etiqueta"></p>
                 <dl>
                     <dt>Latitud</dt>
-                    <dd id="dato-latitud"></dd>
+                    <dd id="val-latitud"></dd>
                     <dt>Longitud</dt>
-                    <dd id="dato-longitud"></dd>
+                    <dd id="val-longitud"></dd>
                     <dt>Precisión</dt>
-                    <dd id="dato-precision"></dd>
+                    <dd id="val-precision"></dd>
                     <dt>Fecha de la lectura</dt>
-                    <dd id="dato-timestamp"></dd>
+                    <dd id="val-fecha"></dd>
                 </dl>
             </div>
 
             <!-- Plan B: selector manual de zona -->
-            <div id="selector-manual" class="plan-b" hidden>
-                <p id="ayuda-permiso" class="aviso aviso--info" hidden>
+            <div id="panel-zona-manual" class="plan-b" hidden>
+                <p id="guia-permiso" class="aviso aviso--info" hidden>
                     Para reactivar el permiso, pulsa el ícono del candado junto a la
                     dirección del sitio, entra a "Configuración del sitio" y cambia
                     "Ubicación" a "Permitir". Después recarga la página.
                     En iPhone o iPad: Ajustes › Safari › Ubicación.
                 </p>
-                <label for="zona-manual">Selecciona tu zona o ciudad</label>
-                <select id="zona-manual">
+                <label for="select-zona">Selecciona tu zona o ciudad</label>
+                <select id="select-zona">
                     <option value="">-- Elige una opción --</option>
                     <option value="cdmx">Ciudad de México</option>
                     <option value="cuernavaca">Cuernavaca</option>
@@ -78,11 +78,11 @@
         </section>
 
         <!-- Formulario de reporte -->
-        <section class="card" aria-labelledby="titulo-reporte">
-            <h2 id="titulo-reporte">Nuevo reporte</h2>
-            <form id="form-reporte">
-                <label for="descripcion">Descripción de la incidencia</label>
-                <textarea id="descripcion" rows="4" required></textarea>
+        <section class="card" aria-labelledby="heading-reporte">
+            <h2 id="heading-reporte">Nuevo reporte</h2>
+            <form id="formulario-reporte">
+                <label for="campo-descripcion">Descripción de la incidencia</label>
+                <textarea id="campo-descripcion" rows="4" required></textarea>
                 <button type="submit" class="btn">Enviar reporte</button>
             </form>
         </section>
